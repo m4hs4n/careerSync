@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CareerSync | Mahsan</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f7f6; padding: 20px; }
+        .container { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .card { background: white; border-radius: 10px; padding: 15px; width: 200px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .match-bar { background: #eee; height: 10px; border-radius: 5px; margin: 10px 0; overflow: hidden; }
+        .match-fill { height: 100%; background: #27ae60; }
+        .skill-tag { background: #e1f5fe; font-size: 0.8em; padding: 2px 5px; border-radius: 5px; margin: 2px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <h1 style="text-align:center;">Welcome, <%= user.name %>!</h1>
+    <h3 style="text-align:center;">Target Companies Matching</h3>
+    
+    <div class="container">
+        <% companies.forEach(company => { %>
+            <div class="card">
+                <h4><%= company.name %></h4>
+                <div class="match-bar">
+                    <div class="match-fill" style="width: <%= company.matchPercentage %>%"></div>
+                </div>
+                <p><b><%= company.matchPercentage %>%</b> Match</p>
+                <div style="margin-top:10px;">
+                    <% company.required.forEach(s => { %>
+                        <span class="skill-tag"><%= s %></span>
+                    <% }) %>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</body>
+</html>
